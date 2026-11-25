@@ -3624,3 +3624,5 @@ https://scikit-learn.org/stable/model_persistence.html#security-maintainability-
 [11/25/2026 11:07:16 AM] INFO: Parsing all results and constructing final output table.
 [11/25/2026 11:07:16 AM] INFO: CheckM2 finished successfully.
 ```
+
+Descobri que vou ter que repetir umas 3 etapas oh my god bro
