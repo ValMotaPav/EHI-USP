@@ -3577,4 +3577,50 @@ Collecting package metadata (repodata.json): \ Retrying (Retry(total=2, connect=
 
 ## 25/11/2026
 
-A versão que eu tinha baixado deu uns erros ebaaa vamos tentar mais uma vez com ```conda create -n binette_checkm2 -c conda-forge -c bioconda python=3.12 binette=1.2.1 checkm2=1.1.0 -y```. Acho que deu certo..... apareceu as versões dos dois programas agora. Vamos baixar o banco de dados com ```mkdir -p /labgenomaarea2/valentina.pavelecini/databases/CheckM2``` e ```checkm2 database --download --path /labgenomaarea2/valentina.pavelecini/databases/CheckM2```
+A versão que eu tinha baixado deu uns erros ebaaa vamos tentar mais uma vez com ```conda create -n binette_checkm2 -c conda-forge -c bioconda python=3.12 binette=1.2.1 checkm2=1.1.0 -y```. Acho que deu certo..... apareceu as versões dos dois programas agora. Vamos baixar o banco de dados com ```mkdir -p /labgenomaarea2/valentina.pavelecini/databases/CheckM2``` e ```checkm2 database --download --path /labgenomaarea2/valentina.pavelecini/databases/CheckM2```. Baixou da silva:
+
+```
+(/labgenomaarea2/valentina.pavelecini/conda_envs/binette_checkm2) valentina.pavelecini@pantanal:/labgenomaarea2/valentina.pavelecini/EHI/checkm/Maxbin2$ checkm2 database --download \
+> --path /labgenomaarea2/valentina.pavelecini/databases/CheckM2
+[11/25/2026 09:03:44 AM] INFO: Command: Download database. Checking internal path information.
+[11/25/2026 09:03:47 AM] INFO: Downloading https://zenodo.org/api/records/14897628/files/checkm2_database.tar.gz/content to /labgenomaarea2/valentina.pavelecini/databases/CheckM2/checkm2_database.tar.gz.
+100%|████████████████████████████████████████████████████████████████████████████| 1.74G/1.74G [16:22<00:00, 1.77MiB/s]
+[11/25/2026 09:20:10 AM] INFO: Extracting files from archive...
+[11/25/2026 09:21:38 AM] INFO: Verifying version and checksums...
+[11/25/2026 09:22:10 AM] INFO: Verification success.
+[11/25/2026 09:22:50 AM] INFO: Diamond DATABASE downloaded successfully! Consider running <checkm2 testrun> to verify everything works.
+```
+
+Deu problema de memória RAM! eba! Vou pedir memória no tmux com ```srun -N 1 -n 1 -c 4 -t 4:00:00 --mem=16G --pty bash -i``` e é os guri.
+Tá agora foi. E vamos de rodar o CheckM2.
+
+BASE=/labgenomaarea2/valentina.pavelecini/EHI
+
+```
+checkm2 predict \
+    --input "/labgenomaarea2/valentina.pavelecini/EHI/maxbin/maxbin2_bins" \
+    --output-directory "/labgenomaarea2/valentina.pavelecini/EHI/checkm/Maxbin2/CheckM2_results" \
+    --threads 4 \
+    --lowmem \
+    --database_path "/labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd" \
+    -x fa
+```
+
+```
+[11/25/2026 10:38:56 AM] INFO: Running CheckM2 version 1.1.0
+[11/25/2026 10:38:56 AM] INFO: Custom database path provided for predict run. Checking database at /labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd...
+[11/25/2026 10:39:04 AM] INFO: Running quality prediction workflow with 4 threads.
+[11/25/2026 10:39:06 AM] INFO: Running in low-memory mode.
+/labgenomaarea2/valentina.pavelecini/conda_envs/binette_checkm2/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[11/25/2026 10:39:06 AM] INFO: Calling genes in 71 bins with 4 threads:
+    Finished processing 71 of 71 (100.00%) bins.
+[11/25/2026 10:47:31 AM] INFO: Calculating metadata for 71 bins with 4 threads:
+    Finished processing 71 of 71 (100.00%) bin metadata.
+[11/25/2026 10:47:33 AM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[11/25/2026 11:07:09 AM] INFO: Processing DIAMOND output
+[11/25/2026 11:07:10 AM] INFO: Predicting completeness and contamination using ML models.
+[11/25/2026 11:07:16 AM] INFO: Parsing all results and constructing final output table.
+[11/25/2026 11:07:16 AM] INFO: CheckM2 finished successfully.
+```
