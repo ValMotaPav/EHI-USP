@@ -3574,3 +3574,7 @@ unsuccessful initial attempt using frozen solve. Retrying with flexible solve.
 Solving environment: unsuccessful attempt using repodata from current_repodata.json, retrying with next repodata source.
 Collecting package metadata (repodata.json): \ Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='conda.anaconda.org', port=443): Read timed out. (read timeout=60.0)")': /bioconda/linux-64/repodata.json.zst
 ```
+
+## 25/11/2026
+
+A versão que eu tinha baixado deu uns erros ebaaa vamos tentar mais uma vez com ```conda create -n binette_checkm2 -c conda-forge -c bioconda python=3.12 binette=1.2.1 checkm2=1.1.0 -y```. Acho que deu certo..... apareceu as versões dos dois programas agora. Vamos baixar o banco de dados com ```mkdir -p /labgenomaarea2/valentina.pavelecini/databases/CheckM2``` e ```checkm2 database --download --path /labgenomaarea2/valentina.pavelecini/databases/CheckM2```
