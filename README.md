@@ -3630,8 +3630,9 @@ Descobri que vou ter que repetir umas 3 etapas oh my god bro
 ## 09/12/2026
 
 Dia de repetir o que já fizemos! Quem não ama?
-Criamos uma sessão nova no tmux chamada ```megahit_remake``` com os parâmetros ```srun -N 1 -n 1 -c 24 -t 6:00:00 --pty bash -i```. Também criamos uns diretórios novos para as coisas que teremos que refazer: ```EHIremake/EHIremake/megahit/assembly```. Dentro de assembly terá pastas uma para cada amostra começando com ```PM-1-A```. E rodamos o megahit dnv né:
+Criamos uma sessão nova no tmux chamada ```megahit_remake``` com os parâmetros ```srun -N 1 -n 1 -c 24 -t 6:00:00 --pty bash -i```. Também criamos uns diretórios novos para as coisas que teremos que refazer: ```EHIremake/EHIremake/megahit/assembly```. Dentro de assembly terá pastas que são criadas automaticamente, uma para cada amostra. E rodamos o megahit dnv né:
 
+### PM-1-A
 ```
 megahit \
     -t 24 \
@@ -3643,3 +3644,64 @@ megahit \
     &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit.log
 ```
 
+Próximos comandos:
+
+### PM-5-A
+```
+megahit \
+    -t 24 \
+    --verbose \
+    --min-contig-len 1500 \
+    -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-PM-5-A_S7_L001_R1.fastq.gz \
+    -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-PM-5-A_S7_L001_R2.fastq.gz \
+    -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-5-A \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_PM-5-A.log
+```
+
+### RF-1-B
+```
+megahit \
+    -t 24 \
+    --verbose \
+    --min-contig-len 1500 \
+    -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-1-B_S1_L001_R1.fastq.gz \
+    -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-1-B_S1_L001_R2.fastq.gz \
+    -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/RF-1-B \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_RF-1-B.log
+```
+
+### RF-2-B
+```
+megahit \
+    -t 24 \
+    --verbose \
+    --min-contig-len 1500 \
+    -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-2-B_S2_L001_R1.fastq.gz \
+    -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-2-B_S2_L001_R2.fastq.gz \
+    -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/RF-2-B \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_RF-2-B.log
+```
+
+### RF-4-B 
+```
+megahit \
+    -t 24 \
+    --verbose \
+    --min-contig-len 1500 \
+    -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-4-B_S3_L001_R1.fastq.gz \
+    -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-4-B_S3_L001_R2.fastq.gz \
+    -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/RF-4-B \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_RF-4-B.log
+ ```
+
+### RF-5-B
+```
+megahit \
+    -t 24 \
+    --verbose \
+    --min-contig-len 1500 \
+    -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-5-B_S4_L001_R1.fastq.gz \
+    -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-RF-5-B_S4_L001_R2.fastq.gz \
+    -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/RF-5-B \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_RF-5-B.log
+```
