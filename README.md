@@ -3643,8 +3643,7 @@ megahit \
     -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-1-A \
     &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit.log
 ```
-
-Próximos comandos:
+Resultado: 1747 contigs, total 5786503 bp, min 1500 bp, max 61272 bp, avg 3312 bp, N50 3449 bp
 
 ### PM-5-A
 ```
@@ -3657,6 +3656,9 @@ megahit \
     -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-5-A \
     &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_PM-5-A.log
 ```
+
+Próximos comandos:
+
 
 ### RF-1-B
 ```
