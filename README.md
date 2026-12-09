@@ -3640,6 +3640,6 @@ megahit \
     -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-PM-1-A_R1.fastq.gz \
     -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-PM-1-A_R2.fastq.gz \
     -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-1-A \
-    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-1-A/megahit.log
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit.log
 ```
 
