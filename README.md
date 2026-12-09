@@ -3630,7 +3630,7 @@ Descobri que vou ter que repetir umas 3 etapas oh my god bro
 ## 09/12/2026
 
 Dia de repetir o que já fizemos! Quem não ama?
-Criamos uma sessão nova no tmux chamada ```megahit_remake``` com os parâmetros ```srun -N 1 -n 1 -c 24 -t 6:00:00 --pty bash -i```. Também criamos um diretório novo para as coisas que teremos que refazer chamado ```EHIremake```. E rodamos o megahit dnv né:
+Criamos uma sessão nova no tmux chamada ```megahit_remake``` com os parâmetros ```srun -N 1 -n 1 -c 24 -t 6:00:00 --pty bash -i```. Também criamos uns diretórios novos para as coisas que teremos que refazer: ```EHIremake/EHIremake/megahit/assembly```. Dentro de assembly terá pastas uma para cada amostra começando com ```PM-1-A```. E rodamos o megahit dnv né:
 
 ```
 megahit \
