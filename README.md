@@ -3626,3 +3626,20 @@ https://scikit-learn.org/stable/model_persistence.html#security-maintainability-
 ```
 
 Descobri que vou ter que repetir umas 3 etapas oh my god bro
+
+## 09/12/2026
+
+Dia de repetir o que já fizemos! Quem não ama?
+Criamos uma sessão nova no tmux chamada ```megahit_remake``` com os parâmetros ```srun -N 1 -n 1 -c 24 -t 6:00:00 --pty bash -i```. Também criamos um diretório novo para as coisas que teremos que refazer chamado ```EHIremake```. E rodamos o megahit dnv né:
+
+```
+megahit \
+    -t 24 \
+    --verbose \
+    --min-contig-len 1500 \
+    -1 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-PM-1-A_R1.fastq.gz \
+    -2 /labgenomaarea2/valentina.pavelecini/EHI/filtrados/TF-2587-PM-1-A_R2.fastq.gz \
+    -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-1-A \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/PM-1-A/megahit.log
+```
+
