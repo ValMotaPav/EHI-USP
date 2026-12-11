@@ -3711,3 +3711,78 @@ megahit \
     -o /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/RF-5-B \
     &> /labgenomaarea2/valentina.pavelecini/EHI/EHIremake/megahit/assembly/megahit_RF-5-B.log
 ```
+
+
+## 11/12/2026
+
+Ermm atualizações: na reunião com o Felipe ele disse que não preciso refazer os coassemblys. Na última etapa, rodamos o CheckM2 e criamos em ```/labgenomaarea2/valentina.pavelecini/EHI/checkm/Maxbin2/CheckM2_results``` as saídas. Deu certo ! :P agora vamos repetir com o Metabat2 e o Semibin2:
+
+Maxbin2: (concluído)
+```
+checkm2 predict \
+    --input "/labgenomaarea2/valentina.pavelecini/EHI/maxbin/maxbin2_bins" \
+    --output-directory "/labgenomaarea2/valentina.pavelecini/EHI/checkm/Maxbin2/CheckM2_results" \
+    --threads 4 \
+    --lowmem \
+    --database_path "/labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd" \
+    -x fa
+```
+Alta qualidade: 9
+Qualidade intermediária: 7
+Demais bins: 55
+
+Metabat2: (concluído)
+```
+checkm2 predict \
+    --input "/labgenomaarea2/valentina.pavelecini/EHI/metabat/metabat2_bins" \
+    --output-directory "/labgenomaarea2/valentina.pavelecini/EHI/checkm/MetaBAT2/CheckM2_results" \
+    --threads 4 \
+    --lowmem \
+    --database_path "/labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd" \
+    -x fa
+```
+Alta qualidade: 17
+Qualidade intermediária: 13
+Demais bins: 72
+Excluídos: 1 (bin.unbinned)
+
+Semibin2:
+```
+checkm2 predict \
+    --input "/labgenomaarea2/valentina.pavelecini/EHI/semibin2/bins/descompactados" \
+    --output-directory "/labgenomaarea2/valentina.pavelecini/EHI/checkm/SemiBin2/CheckM2_results" \
+    --threads 4 \
+    --lowmem \
+    --database_path "/labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd" \
+    -x fa
+```
+Alta qualidade: 18
+Qualidade intermediária: 16
+Demais bins: 111
+
+
+
+Obs: precisei criar um diretório porque os arquivos de input estavam compactados: ```mkdir -p /labgenomaarea2/valentina.pavelecini/EHI/semibin2/bins/descompactados```, e depois descompactamos e enviamos estes novos arquivos para esta pasta:
+```
+find /labgenomaarea2/valentina.pavelecini/EHI/semibin2/bins/output_bins/ \
+-maxdepth 1 -type f -name '*.fa.gz' \
+-exec sh -c 'for arquivo do nome=$(basename "$arquivo" .gz); gzip -dc "$arquivo" > "/labgenomaarea2/valentina.pavelecini/EHI/semibin2/bins/descompactados/$nome"; done' sh {} +
+```
+
+### Binette
+
+```
+binette \
+    --bin_dirs \
+        /labgenomaarea2/valentina.pavelecini/EHI/maxbin/maxbin2_bins \
+        /labgenomaarea2/valentina.pavelecini/EHI/metabat/metabat2_bins_binette \
+        /labgenomaarea2/valentina.pavelecini/EHI/semibin2/bins/descompactados \
+    --contigs /labgenomaarea2/valentina.pavelecini/EHI/Megahit/coassembly/final.contigs.fa \
+    --outdir /labgenomaarea2/valentina.pavelecini/EHI/binette/refinement_50_10 \
+    --prefix EHI_binette \
+    --threads 24 \
+    --min_completeness 50 \
+    --max_contamination 10 \
+    --checkm2_db /labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd \
+    --low_mem
+```
