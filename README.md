@@ -3786,3 +3786,29 @@ binette \
     --checkm2_db /labgenomaarea2/valentina.pavelecini/databases/CheckM2/CheckM2_database/uniref100.KO.1.dmnd \
     --low_mem
 ```
+
+# 4.1 Taxonomic annotation
+
+## 16/12/2026
+Hoje é dia de etapa nova. Eba!
+Vamos começar comprimindo os arquivos de .fa para .fa.gz numa pasta nova, ```/labgenomaarea2/valentina.pavelecini/EHI/binette/final_bins_gz```:
+
+```
+mkdir -p /labgenomaarea2/valentina.pavelecini/EHI/binette/final_bins_gz
+
+for arquivo in /labgenomaarea2/valentina.pavelecini/EHI/binette/refinement_50_10/final_bins/*.fa
+do
+   gzip -c "$arquivo" > /labgenomaarea2/valentina.pavelecini/EHI/binette/final_bins_gz/"$(basename "$arquivo").gz"
+done
+```
+
+A documentação do GTDB-TK recomenda instalar um env novo, então faremos isso como aparece lá:
+```
+# using conda
+conda create -n gtdbtk-2.9.0 -c conda-forge -c bioconda gtdbtk=2.9.0
+```
+
+Criamos um diretório novo para o reference data com ```mkdir gtdbtk``` e baixamos os dados com ```wget https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_package/full_package/gtdbtk_data.tar.gz```
+...Tá dando previsão de 24h 17m pra baixar.... oh my god bro.
+
+Vamos criar uma sessão nova com 24 horas pra poder rodar esse download com: ```tmux new -s gtdbtk``` e ```srun -N 1 -n 1 -c 1 -t 25:00:00 --pty bash -i```
