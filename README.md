@@ -3812,3 +3812,84 @@ Criamos um diretório novo para o reference data com ```mkdir gtdbtk``` e baixam
 ...Tá dando previsão de 24h 17m pra baixar.... oh my god bro.
 
 Vamos criar uma sessão nova com 24 horas pra poder rodar esse download com: ```tmux new -s gtdbtk``` e ```srun -N 1 -n 1 -c 1 -t 25:00:00 --pty bash -i```
+
+
+## 21/12/2026
+
+Por algum motivo não salvou os registros que eu tinha feito do GTDBTK mas no fim deu erro pq faltou espaço né gente quem não ama. Vamos solicitar uma alocação nova com ```srun -N 1 -n 1 -c 1 --mem=170G -t 6:00:00 --pty bash -i``` e novo comando:
+
+```
+gtdbtk classify_wf \
+    --genome_dir /labgenomaarea2/valentina.pavelecini/EHI/binette/refinement_50_10/final_bins \
+    --extension fa \
+    --out_dir /labgenomaarea2/valentina.pavelecini/EHI/gtdbtk/taxonomicannotation \
+    --prefix EHI_binette \
+    --cpus 1 \
+    --gplace_max_memory 150G \
+    &> /labgenomaarea2/valentina.pavelecini/EHI/gtdbtk/taxonomicannotation/gtdbtk.log
+```
+Erros: não reconheceu --skip_ani_screen
+
+Sucesso:
+```
+[2026-12-21 11:36:41] INFO: GTDB-Tk v2.9.0
+[2026-12-21 11:36:41] INFO: gtdbtk classify_wf --genome_dir /labgenomaarea2/valentina.pavelecini/EHI/binette/refinement>
+[2026-12-21 11:36:41] INFO: Using GTDB-Tk reference data version r232: /labgenomaarea2/valentina.pavelecini/EHI/gtdbtk/>
+[2026-12-21 11:36:42] INFO: Calculating all vs all ANI with skani v0.4.0.
+[2026-12-21 11:42:14] INFO: Capturing skani results.
+[2026-12-21 11:42:15] INFO: skani hits of 9 genome(s) not assigned by the ANI screen saved to: /labgenomaarea2/valentin>
+[2026-12-21 11:42:15] INFO: Summary of results saved to: /labgenomaarea2/valentina.pavelecini/EHI/gtdbtk/taxonomicannot>
+[2026-12-21 11:42:15] INFO: 9 genome(s) have been classified using the ANI pre-screening step.
+[2026-12-21 11:42:15] INFO: Done.
+[2026-12-21 11:42:15] INFO: Identifying marker genes in 34 genome(s).
+[2026-12-21 11:42:15] INFO: Identifying markers in 34 genomes with 1 threads.
+[2026-12-21 11:42:16] TASK: Running Prodigal V2.6.3 to identify genes.
+^M==> Processed 0/34 genomes (0%) |               | [?genome/s, ETA ?]^M==> Processed 1/34 genomes (3%) |▍             >
+[2026-12-21 11:48:06] TASK: Identifying TIGRFAM protein families.
+^M==> Processed 0/34 genomes (0%) |               | [?genome/s, ETA ?]^M==> Processed 1/34 genomes (3%) |▍             >
+[2026-12-21 11:49:56] TASK: Identifying Pfam protein families.
+^M==> Processed 0/34 genomes (0%) |               | [?genome/s, ETA ?]^M==> Processed 1/34 genomes (3%) |▍             >
+[2026-12-21 11:50:01] INFO: Annotations done using HMMER 3.4 (Aug 2023).
+[2026-12-21 11:50:01] TASK: Summarising identified marker genes.
+^M==> Processed 0/34 genomes (0%) |               | [?genome/s, ETA ?]^M==> Processed 7/34 genomes (21%) |███          >
+[2026-12-21 11:50:02] INFO: Done.
+[2026-12-21 11:50:03] INFO: Aligning markers in 34 genomes with 1 CPUs.
+[2026-12-21 11:50:03] INFO: Processing 34 genomes identified as bacterial.
+[2026-12-21 11:51:25] INFO: Read concatenated alignment for 189,801 GTDB genomes.
+[2026-12-21 11:51:25] TASK: Generating concatenated alignment for each marker.
+^M==> Processed 0/34 genomes (0%) |               | [?genome/s, ETA ?]^M==> Processed 10/34 genomes (29%) |████▍       >
+[2026-12-21 11:51:26] TASK: Aligning 120 identified markers using hmmalign 3.4 (Aug 2023).
+^M==> Processed 0/120 markers (0%) |               | [?marker/s, ETA ?]^M==> Processed 1/120 markers (1%) |▏           >
+[2026-12-21 11:51:53] TASK: Masking columns of bacterial multiple sequence alignment using canonical mask.
+^M==> Processed 0/189833 sequences (0%) |               | [?sequence/s, ETA ?]^M==> Processed 210/189833 sequences (0%)>
+[2026-12-21 11:53:18] INFO: Masked bacterial alignment from 41,084 to 5,010 AAs.
+[2026-12-21 11:53:18] INFO: 3 bacterial user genomes have amino acids in <10.0% of columns in filtered MSA.
+[2026-12-21 11:53:18] INFO: Creating concatenated alignment for 189,830 bacterial GTDB and user genomes.
+[2026-12-21 11:54:24] INFO: Creating concatenated alignment for 29 bacterial user genomes.
+[2026-12-21 11:54:25] INFO: Done.
+[2026-12-21 11:54:26] TASK: Placing 29 bacterial genomes into reference tree with gplace using 1 CPUs (be patient).
+[2026-12-21 11:54:27] INFO: gplace version: 0.1.2
+^M==> .^M==> Step 1 of 7: Starting gplace.^M==> Step 2 of 7: Reading user alignment.^M==> Step 2 of 7: Reading user ali>
+[2026-12-21 12:48:36] TASK: Traversing tree to determine classification method.
+^M==> Processed 0/29 genomes (0%) |               | [?genome/s, ETA ?]^M                                               >
+[2026-12-21 12:48:37] INFO: 0 genome(s) have been classified using skani and gplace.
+[2026-12-21 12:48:37] WARNING: 7 of 40 genomes have a warning (see summary file).
+[2026-12-21 12:48:37] INFO: Note that Tk classification mode is insufficient for publication of new taxonomic designati>
+[2026-12-21 12:48:37] INFO: Done.
+[2026-12-21 12:48:38] INFO: Removing intermediate files.
+[2026-12-21 12:48:38] INFO: Intermediate files removed.
+[2026-12-21 12:48:38] INFO: Done.
+```
+Criou um arquivo .tsv chamando ```EHI_binette.bac120.summary.tsv```que contém as espécies categorizadas.
+
+# Functional annotation
+
+Vamos usar o comando que está na documentação do DRAM1 pra baixá-lo em um novo env:
+```
+wget https://raw.githubusercontent.com/WrightonLabCSU/DRAM/master/environment.yaml
+conda env create -f environment.yaml -n DRAM
+git clone https://github.com/WrightonLabCSU/DRAM.git
+pip install -e .
+```
+Obs: fiz merda e instalei dentro de /labgenomaarea2/valentina.pavelecini/EHI/gtdbtk/taxonomicannotation/DRAM mas azar.
+Deu erro aí mas preciso mussar. Adeus.
