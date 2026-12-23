@@ -3893,3 +3893,6 @@ pip install -e .
 ```
 Obs: fiz merda e instalei dentro de /labgenomaarea2/valentina.pavelecini/EHI/gtdbtk/taxonomicannotation/DRAM mas azar.
 Deu erro aí mas preciso mussar. Adeus.
+
+## 22/12/2026
+Vamos recomeçar FODA-SE. Diretório novo do DRAM ```mkdir -p /labgenomaarea2/valentina.pavelecini/EHI/DRAM1```, puxar infos do env dentro da pasta DRAM ```wget https://raw.githubusercontent.com/WrightonLabCSU/DRAM/master/environment.yaml``` e ```conda env create -f /labgenomaarea2/valentina.pavelecini/EHI/DRAM1/environment.yaml -p /labgenomaarea2/valentina.pavelecini/conda_envs/DRAM1``` e ```git clone https://github.com/WrightonLabCSU/DRAM.git```
